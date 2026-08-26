@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ZenScope Secure Docs</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="auth-view" id="authView">
+        <div class="brand-block">
+          <p class="eyebrow">Internal document control</p>
+          <h1>ZenScope Secure Docs</h1>
+          <p>Upload, organize, share, and audit business documents with backend-enforced access rules.</p>
+        </div>
+
+        <div class="auth-stack">
+          <form class="auth-panel" id="loginForm">
+            <h2>Sign in</h2>
+            <label>
+              Email
+              <input name="email" type="email" value="admin@zenscope.test" autocomplete="email" required>
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" value="Admin@123" autocomplete="current-password" required>
+            </label>
+            <button type="submit">Sign in</button>
+            <p class="muted">Demo accounts: admin@zenscope.test, manager@zenscope.test, viewer@zenscope.test</p>
+          </form>
+
+          <form class="auth-panel compact" id="registerForm">
+            <h2>Create viewer account</h2>
+            <label>
+              Name
+              <input name="name" autocomplete="name" required>
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" minlength="8" autocomplete="new-password" required>
+            </label>
+            <button type="submit">Register</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="app-view hidden" id="appView">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Secure workspace</p>
+            <h1>Documents</h1>
+          </div>
+          <div class="user-chip">
+            <span id="userName"></span>
+            <strong id="userRole"></strong>
+            <button id="logoutButton" type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="toolbar">
+          <label class="search-box">
+            Search
+            <input id="searchInput" type="search" placeholder="Name, type, original file">
+          </label>
+          <form id="folderForm" class="inline-form">
+            <input name="name" placeholder="New folder name" required>
+            <button type="submit">Create folder</button>
+          </form>
+        </section>
+
+        <section class="workspace-grid">
+          <aside class="sidebar">
+            <h2>Folders</h2>
+            <button class="folder-row active" type="button" data-folder="">All documents</button>
+            <div id="folderList"></div>
+          </aside>
+
+          <section class="document-area">
+            <form id="uploadForm" class="upload-panel">
+              <div>
+                <h2>Upload document</h2>
+                <p class="muted">Allowed: PDF, TXT, CSV, PNG, JPG, DOCX, XLSX. Max 5MB.</p>
+              </div>
+              <label>
+                Display name
+                <input name="name" placeholder="Board minutes Q3">
+              </label>
+              <label>
+                Folder
+                <select name="folderId" id="uploadFolderSelect">
+                  <option value="">No folder</option>
+                </select>
+              </label>
+              <label>
+                File
+                <input name="file" type="file" required>
+              </label>
+              <button type="submit">Upload</button>
+            </form>
+
+            <div class="section-heading">
+              <h2>Library</h2>
+              <span id="documentCount"></span>
+            </div>
+            <div class="document-list" id="documentList"></div>
+          </section>
+
+          <aside class="details-panel">
+            <h2>Details</h2>
+            <div id="detailsEmpty" class="empty-state">Select a document to view metadata, sharing, versions, and activity.</div>
+            <div id="detailsContent" class="hidden">
+              <div class="metadata" id="metadata"></div>
+
+              <form id="moveForm" class="stack-form">
+                <h3>Move or rename</h3>
+                <input name="name" placeholder="Document name">
+                <select name="folderId" id="moveFolderSelect">
+                  <option value="">No folder</option>
+                </select>
+                <button type="submit">Save changes</button>
+              </form>
+
+              <form id="shareForm" class="stack-form">
+                <h3>Share</h3>
+                <input name="email" type="email" placeholder="teammate@example.com" required>
+                <select name="permission">
+                  <option value="VIEW">View only</option>
+                  <option value="EDIT">Can edit</option>
+                </select>
+                <button type="submit">Share document</button>
+              </form>
+
+              <form id="versionForm" class="stack-form">
+                <h3>New version</h3>
+                <input name="file" type="file" required>
+                <button type="submit">Upload version</button>
+              </form>
+
+              <h3>Activity</h3>
+              <div id="activityList" class="activity-list"></div>
+            </div>
+          </aside>
+        </section>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

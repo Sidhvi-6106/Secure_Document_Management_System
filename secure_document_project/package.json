@@ -1,0 +1,21 @@
+{
+  "name": "secure-document-project",
+  "version": "1.0.0",
+  "description": "Secure document management system with authentication, folders, sharing, search, and activity history.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "documents",
+    "security",
+    "access-control"
+  ],
+  "author": "Sidhvi",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
